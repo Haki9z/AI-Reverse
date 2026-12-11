@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+coverage/
+test-output/
+
+# Raw browser captures may contain cookies, access tokens, and signatures.
+captures/
+*.har
+
+!artifacts/tasks/*/state/fixtures.redacted.json

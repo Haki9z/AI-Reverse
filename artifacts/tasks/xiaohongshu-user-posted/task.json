@@ -1,0 +1,241 @@
+{
+  "taskId": "xiaohongshu-user-posted",
+  "phase": "Observe",
+  "protectionTier": "T0",
+  "runtime": {
+    "browser": "unknown",
+    "bundleSystem": "unknown",
+    "wasmPresent": false
+  },
+  "browserSession": {
+    "strategy": "single-instance",
+    "browserInstanceId": "",
+    "attached": false,
+    "authenticated": false,
+    "reusedSession": false,
+    "reloginRequired": false,
+    "pinnedMcp": "js-reverse",
+    "pinnedMcpSource": "cli",
+    "pinnedMcpLockedAt": "2026-12-11T22:46:28.065Z"
+  },
+  "routeState": {
+    "mode": "task-local",
+    "syncStatus": "initialized",
+    "statePath": "state/route-state.json",
+    "planPath": "state/route-plan.md",
+    "cluesPath": "state/clues.md",
+    "progressPath": "state/progress.md",
+    "activeTracks": [
+      "A"
+    ],
+    "activeEntrypoints": [
+      "EP-001"
+    ],
+    "executionStatus": "ready-to-continue",
+    "nextEntrypointId": "EP-001",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "lastAdvancedAt": "2026-12-11T22:46:33.281Z",
+    "executionDiscipline": {
+      "workspaceRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs",
+      "skillRoot": "C:\\Users\\13973\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs\\artifacts\\tasks\\xiaohongshu-user-posted",
+      "artifactTruthRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs\\artifacts\\tasks\\xiaohongshu-user-posted",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "js-reverse",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    },
+    "vmTriage": {
+      "triageResult": "not-applicable",
+      "blackboxApi": "",
+      "rationale": "",
+      "notes": [],
+      "updatedAt": ""
+    }
+  },
+  "externalRefs": {
+    "searchStatus": "not-started",
+    "searchProvider": "",
+    "searchMode": "auto",
+    "searchRounds": 0,
+    "triggerSignals": [],
+    "sourceTypesPreferred": [
+      "official-docs",
+      "github",
+      "issue",
+      "public-analysis"
+    ],
+    "sourceTypesUsed": [],
+    "lastQueries": [],
+    "queryStats": [],
+    "featureBundle": {},
+    "matchedRefs": [],
+    "decisions": [],
+    "resultDigest": [],
+    "openQuestions": [],
+    "adoptedFindings": [],
+    "rejectedFindings": [],
+    "confidence": 0,
+    "lastDecisionSummary": "",
+    "policy": {
+      "policyPath": "",
+      "policyVersion": "",
+      "lastEvaluatedAt": "",
+      "mode": "auto",
+      "decision": "not-evaluated",
+      "reasons": [],
+      "searchabilityScore": 0,
+      "metrics": {}
+    },
+    "entrypointDrafts": [],
+    "probeDrafts": [],
+    "reconciliation": {
+      "generatedAt": "",
+      "summary": {
+        "merge": 0,
+        "review": 0,
+        "reject": 0
+      },
+      "suggestions": []
+    },
+    "lastAppliedAt": "",
+    "notes": [],
+    "lastSearchRound": 0
+  },
+  "taskPacks": {
+    "mode": "core-only",
+    "selectedTopics": [],
+    "selectedExtensions": [],
+    "activatedTopics": [],
+    "activatedExtensions": [],
+    "explicitTopics": [],
+    "explicitExtensions": []
+  },
+  "targetContext": {
+    "objective": "",
+    "targetActionDescription": "replace-with-real-trigger-action",
+    "targetUrlPatterns": [],
+    "targetKeywords": [],
+    "targetFunctionNames": [],
+    "targetTimeWindow": "",
+    "targetBundleHints": [],
+    "protectionHints": [],
+    "loginRequirements": [],
+    "timeoutPolicy": "",
+    "retryPolicy": "",
+    "inputTarget": ""
+  },
+  "validation": {
+    "status": "not-started",
+    "lastVerifiedAt": "",
+    "notes": []
+  },
+  "taskContract": {
+    "objective": "",
+    "nonNegotiables": [],
+    "deliverableTier": "generic-acceptance",
+    "completionCriteria": [],
+    "disallowedFallbacks": [],
+    "intermediateStatesNotDelivery": [],
+    "status": "draft",
+    "knowledgeGap": false
+  },
+  "executionModel": {
+    "system": "task-contract-driven",
+    "currentState": "Observe",
+    "taskMode": "pending-mode-selection",
+    "fallbackMode": "",
+    "primaryTopic": "pending-topic-selection",
+    "secondaryTopics": [],
+    "primaryEntrypoint": "EP-001",
+    "microRoute": "",
+    "experimentClass": "",
+    "roundBudget": 2,
+    "roundsConsumed": 0,
+    "highValueEvidenceGoal": "",
+    "lastHighValueEvidence": "",
+    "nextUpgradeGate": "",
+    "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
+    "controlSources": {
+      "currentState": "legacy-untrusted",
+      "primaryEntrypoint": "unset",
+      "taskMode": "derived",
+      "fallbackMode": "unset",
+      "primaryTopic": "derived",
+      "secondaryTopics": "unset",
+      "microRoute": "unset",
+      "experimentClass": "unset",
+      "roundBudget": "explicit",
+      "roundsConsumed": "explicit",
+      "deepDivePermit.active": "explicit",
+      "deepDivePermit.maxRounds": "explicit"
+    },
+    "deepDivePermit": {
+      "active": false,
+      "subgoal": "",
+      "milestone": "",
+      "maxRounds": 0,
+      "exitCondition": "",
+      "expectedHighValueEvidence": "",
+      "currentMicroRoute": "",
+      "permitReason": "",
+      "reviewedAt": ""
+    },
+    "lastProgressRound": 0,
+    "progressionRounds": 0,
+    "progressClueBaseline": 0,
+    "searchProgressBaseline": 0
+  },
+  "acceptanceModel": {
+    "claimLevel": "provisional",
+    "acceptanceGap": "",
+    "nextEvidenceGate": "",
+    "acceptancePath": "",
+    "validators": [
+      "generic-contract"
+    ],
+    "userRejectedApproaches": [],
+    "prohibitedIntermediateSignals": [],
+    "completionBlockedBy": [],
+    "canClaimDelivered": false,
+    "acceptanceGapDefined": false,
+    "claimLevelHistory": []
+  },
+  "firstDivergence": {
+    "status": "not-recorded",
+    "location": "",
+    "notes": []
+  },
+  "successCriteria": [],
+  "deliveryRequirements": {
+    "localReproductionRequested": false,
+    "apiCallExampleRequired": false,
+    "reportDepth": "standard"
+  },
+  "boundaries": {
+    "activeTriggerAllowed": false,
+    "breakpointAllowed": false,
+    "forbiddenActions": []
+  },
+  "roots": {
+    "skillRoot": "C:\\Users\\13973\\.codex\\skills\\web-reverse",
+    "workspaceRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs",
+    "taskLocalRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs\\artifacts\\tasks\\xiaohongshu-user-posted"
+  },
+  "workspaceArtifacts": {
+    "bridgedScripts": []
+  },
+  "createdAt": "2026-12-11T22:46:28.067Z",
+  "target": {}
+}

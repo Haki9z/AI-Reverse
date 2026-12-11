@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-11T22:49:13.312Z",
+  "taskId": "xiaohongshu-user-posted",
+  "phase": "Observe",
+  "syncStatus": "initialized",
+  "activeTracks": [
+    "A"
+  ],
+  "activeEntrypoints": [
+    "EP-001"
+  ],
+  "vmTriage": {
+    "triageResult": "not-applicable",
+    "blackboxApi": "",
+    "rationale": "",
+    "notes": [],
+    "updatedAt": ""
+  },
+  "execution": {
+    "status": "ready-to-continue",
+    "autoAdvanceEligible": true,
+    "pauseCategory": "none",
+    "pauseReason": "",
+    "nextEntrypointId": "EP-001",
+    "nextPhase": "Observe",
+    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "summary": "当前应直接执行 EP-001 的下一动作，不要停在状态汇报。",
+    "updatedAt": "2026-12-11T22:46:33.281Z",
+    "discipline": {
+      "workspaceRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs",
+      "skillRoot": "C:\\Users\\13973\\.codex\\skills\\web-reverse",
+      "taskLocalRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs\\artifacts\\tasks\\xiaohongshu-user-posted",
+      "artifactTruthRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs\\artifacts\\tasks\\xiaohongshu-user-posted",
+      "workspaceKind": "external-workspace",
+      "workspaceMode": "external-workspace",
+      "mustExecuteNow": true,
+      "statusOnlyReplyForbidden": true,
+      "promiseOnlyReplyForbidden": true,
+      "artifactClaimRequiresVerification": true,
+      "successClaimRequiresVerification": true,
+      "highSemanticHookFirst": true,
+      "sameFamilyHookRetryCap": 2,
+      "lowLevelSurfaceSwitchIsNotPivot": true,
+      "acceptanceBoundaryFirst": true,
+      "pinnedBrowserMcp": "js-reverse",
+      "summary": "当前禁止只做状态汇报；必须先执行 nextExecutableAction，再汇报新的证据或结果。"
+    }
+  },
+  "tracks": [
+    {
+      "id": "a",
+      "title": "A",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "A1",
+      "updatedAt": ""
+    },
+    {
+      "id": "b",
+      "title": "B",
+      "target": "",
+      "inputs": "",
+      "output": "",
+      "priority": "",
+      "checkpoints": [],
+      "status": "PENDING",
+      "nextStep": "B1",
+      "updatedAt": ""
+    }
+  ],
+  "entrypoints": [
+    {
+      "id": "EP-001",
+      "title": "先做最小成本分诊",
+      "hypothesis": "先用一个最便宜的观察性探针判断当前主阻塞更像 signer、session、env、vm 还是协议编排问题。",
+      "boundTopics": [],
+      "targetTrack": "A",
+      "rationale": "复合场景先做中性分诊，避免一开始就把某个 topic 误当成唯一主线。",
+      "cost": "low",
+      "expectedGain": "high",
+      "probe": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+      "successCriteria": "能明确缩窄主阻塞点，或激活下一条更高价值的切入点。",
+      "failureCriteria": "没有带来新的可执行分歧，且不能支持下一步判断。",
+      "status": "CANDIDATE",
+      "resultSummary": "",
+      "evidenceRefs": [],
+      "nextOnSuccess": "扩展该切入点并绑定更具体的 topic。",
+      "nextOnFailure": "切到下一个候选切入点。",
+      "updatedAt": "",
+      "attemptCount": 0,
+      "lastProductiveRound": "",
+      "productiveEvidenceCount": 0
+    }
+  ],
+  "retrospectives": [],
+  "clues": [
+    {
+      "id": "CLUE-001",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "目标为当前已登录小红书用户主页触发的 `user_posted` 接口；验收需覆盖请求协议、可复用调用和测试。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-002",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "已捕获 v1 user_posted，GET 参数为 num=30、cursor、user_id、image_formats=jpg,webp,avif、xsec_token、xsec_source。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-003",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "调用链为 async/User.e89f7325.js:fetchNotes → vendor-dynamic.80f8fc33.js:getApiSnsWebV1UserPosted → 21403.dJ HTTP client；签名由 xhsSign 使用 window.mnsv2 生成 X-s，并补 X-t。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    }
+  ]
+}
