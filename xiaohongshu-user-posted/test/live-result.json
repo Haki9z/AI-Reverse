@@ -1,0 +1,218 @@
+{
+  "checked_at": "2026-12-12T01:12:46.577381+00:00",
+  "signer_sha256": "ed4375f41ee633c53003bb61612161d595976a11bd45f5421e931f18f04b72c1",
+  "algorithm_checks": [
+    {
+      "path": "/api/sns/web/v2/user/me",
+      "x3": true,
+      "x_s": true,
+      "x_s_common": true,
+      "expected_xs_sha256": "6586684ea21c28661662adde357b956d22f9a6603d6bcb47fe62397b9986deef",
+      "actual_xs_sha256": "6586684ea21c28661662adde357b956d22f9a6603d6bcb47fe62397b9986deef"
+    },
+    {
+      "path": "/api/sns/web/v1/homefeed",
+      "x3": true,
+      "x_s": true,
+      "x_s_common": true,
+      "expected_xs_sha256": "48060a1a008e95ff2d72632f9acdd9323cc5c51a4c206cf42f87871196f00dbd",
+      "actual_xs_sha256": "48060a1a008e95ff2d72632f9acdd9323cc5c51a4c206cf42f87871196f00dbd"
+    },
+    {
+      "path": "/api/sns/web/v1/search/trending/query",
+      "x3": true,
+      "x_s": true,
+      "x_s_common": true,
+      "expected_xs_sha256": "a7629290243d77366cd7da33ecfd9d4e85eb640058c3e97e1b7c766f125eceee",
+      "actual_xs_sha256": "a7629290243d77366cd7da33ecfd9d4e85eb640058c3e97e1b7c766f125eceee"
+    }
+  ],
+  "requests": [
+    {
+      "index": 1,
+      "method": "GET",
+      "path": "/api/sns/web/v2/user/me",
+      "started_at": "2026-12-12T01:12:46.647349+00:00",
+      "elapsed_ms": 194,
+      "http_status": 200,
+      "success": true,
+      "code": 0,
+      "message": "成功",
+      "response_bytes": 496,
+      "response_sha256": "314fecde004386bd7148c0545174f3dcc91d7a91348d335a8a317862ea849bdd",
+      "x_s_sha256": "ba9cbd6802b9111cc0d4c1cbef041b59a6791e608b54b781e3e1e0709bb4e0d6",
+      "request_timestamp": "1797037966646",
+      "server_date": "Sat, 12 Dec 2026 01:12:47 GMT",
+      "request_id": "1fc5753c2c7de5d6",
+      "data_keys": [
+        "guest",
+        "xsec_token",
+        "user_id",
+        "nickname",
+        "gender",
+        "images",
+        "red_id",
+        "desc",
+        "imageb"
+      ],
+      "list_counts": {},
+      "guest": false
+    },
+    {
+      "index": 2,
+      "method": "POST",
+      "path": "/api/sns/web/v1/homefeed",
+      "started_at": "2026-12-12T01:12:54.843676+00:00",
+      "elapsed_ms": 1233,
+      "http_status": 200,
+      "success": true,
+      "code": 0,
+      "message": "成功",
+      "response_bytes": 28381,
+      "response_sha256": "7dd5a9d2d0fd5be9e58002da8741c3665d86c6854ef3cccd1c89eb015eaf7fbb",
+      "x_s_sha256": "c513e7d5fafd03ef3b8d597ad1df285eec53595d41ad5ab537cf563d738e7e13",
+      "request_timestamp": "1797037974842",
+      "server_date": "Sat, 12 Dec 2026 01:12:57 GMT",
+      "request_id": "4d080c5d3a4cc9ed",
+      "data_keys": [
+        "cursor_score",
+        "items"
+      ],
+      "list_counts": {
+        "items": 22
+      },
+      "guest": null
+    },
+    {
+      "index": 3,
+      "method": "GET",
+      "path": "/api/sns/web/v1/search/trending/query",
+      "started_at": "2026-12-12T01:13:04.079640+00:00",
+      "elapsed_ms": 273,
+      "http_status": 200,
+      "success": true,
+      "code": 1000,
+      "message": "成功",
+      "response_bytes": 2934,
+      "response_sha256": "c3b14915f86634e267e80b6ef1f3b06fed0be5750120b32793e381eba92c911f",
+      "x_s_sha256": "2002001a75907e287661445a859a3752d80da0a51aa1cadb358bd06e5991f897",
+      "request_timestamp": "1797037984078",
+      "server_date": "Sat, 12 Dec 2026 01:13:05 GMT",
+      "request_id": "e0b09213e50b8e37",
+      "data_keys": [
+        "queries",
+        "hint_word",
+        "word_request_id",
+        "ai_words",
+        "title"
+      ],
+      "list_counts": {
+        "queries": 8,
+        "ai_words": 4
+      },
+      "guest": null
+    }
+  ],
+  "interval_seconds": 8,
+  "transport": "Python urllib.request; no browser signer or browser transport",
+  "negative_controls": [
+    {
+      "path": "/api/sns/web/v1/homefeed",
+      "method": "POST",
+      "started_at": "2026-12-12T01:13:25.332376+00:00",
+      "control": "flip one x3 content-digest byte",
+      "http_status": 200,
+      "success": true,
+      "code": 0,
+      "message": "成功",
+      "response_bytes": 29385,
+      "response_sha256": "5d7e501f0d254d9df6bf7a699e4316a99807cb4891befe346093f1e95049ba98",
+      "request_id": "630b2b97d88d30e7"
+    },
+    {
+      "path": "/api/sns/web/v1/homefeed",
+      "method": "POST",
+      "started_at": "2026-12-12T01:13:45.933647+00:00",
+      "control": "malformed X-s envelope",
+      "http_status": 406,
+      "success": false,
+      "code": -1,
+      "message": null,
+      "response_bytes": 27,
+      "response_sha256": "e6ee646f944ce65f62f31adce9ee50de54d2b8c4702b69cff18b3ecc076c140a",
+      "request_id": "8647be5d23a6d7b7"
+    }
+  ],
+  "scope": "Three sequential requests to distinct read-only endpoints, after 8 seconds from the previous completion; local Python signatures and HTTP transport.",
+  "limitations": [
+    "The one-byte x3 content-digest mutation was accepted. The malformed X-s envelope was rejected. Not every inner field is proven to be enforced.",
+    "This is a point-in-time authenticated-session result, not a guarantee for future SDK versions or all endpoints."
+  ],
+  "user_posted_pagination": {
+    "user_id": "60bedd8f0000000001002e0e",
+    "method": "GET",
+    "path": "/api/sns/web/v1/user_posted",
+    "page_size_requested": 30,
+    "interval_seconds": 8,
+    "transport": "Python urllib.request",
+    "signer_sha256": "ed4375f41ee633c53003bb61612161d595976a11bd45f5421e931f18f04b72c1",
+    "pages": [
+      {
+        "page": 1,
+        "started_at": "2026-12-12T01:16:38.319505+00:00",
+        "http_status": 200,
+        "success": true,
+        "code": 0,
+        "message": "成功",
+        "note_count": 31,
+        "request_cursor": "",
+        "response_cursor": "6a8bfb91000000003300d619",
+        "has_more": true,
+        "duplicate_note_count": 0,
+        "filename": "page-1.json",
+        "response_sha256": "dc95494d7a3c1cf10edf2ca9001f38f6f65a8198aad1b52022a4252d6921117d",
+        "request_id": "ac8a1fe3512f1f5b",
+        "response_bytes": 36873,
+        "signature_sha256": "9421c808175520c900109ef7e8199bb63c2942e1c1c94f36b9707db13ae786c3"
+      },
+      {
+        "page": 2,
+        "started_at": "2026-12-12T01:16:46.768289+00:00",
+        "http_status": 200,
+        "success": true,
+        "code": 0,
+        "message": "成功",
+        "note_count": 30,
+        "request_cursor": "6a8bfb91000000003300d619",
+        "response_cursor": "6a1415590000000008032b1c",
+        "has_more": true,
+        "duplicate_note_count": 0,
+        "filename": "page-2.json",
+        "response_sha256": "df50ee8cd365412a880f528d7b2201de98c2ebb322f312499ca338aa23e10eab",
+        "request_id": "992f18e52dd3f598",
+        "response_bytes": 35799,
+        "signature_sha256": "0f412e7de02bc191a372b2a7f12db6ae25caa2287f84c6106218c02e47984d60"
+      },
+      {
+        "page": 3,
+        "started_at": "2026-12-12T01:16:55.032193+00:00",
+        "http_status": 200,
+        "success": true,
+        "code": 0,
+        "message": "成功",
+        "note_count": 30,
+        "request_cursor": "6a1415590000000008032b1c",
+        "response_cursor": "69aaacb2000000000e00ea77",
+        "has_more": true,
+        "duplicate_note_count": 0,
+        "filename": "page-3.json",
+        "response_sha256": "769c78c4b9e99969e2b29486f3fd6889c83251a2e390c60d03c24726dfbeb737",
+        "request_id": "9820d42c44e0a9b7",
+        "response_bytes": 35894,
+        "signature_sha256": "993a584f98e76ad6d3495f8e9cab1538504f3ebd05302e487f81f04450a5a384"
+      }
+    ],
+    "unique_note_count": 91,
+    "pagination_continuity": true
+  }
+}

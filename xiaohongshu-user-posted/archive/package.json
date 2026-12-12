@@ -1,0 +1,9 @@
+{
+  "name": "xiaohongshu-user-posted-reverse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test run/tests/user-posted-bridge.test.mjs && python -m unittest discover -s run/tests -p \"test_*.py\" -v",
+    "verify": "node run/verify-once.mjs --validate-only"
+  }
+}

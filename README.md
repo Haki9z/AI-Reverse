@@ -1,73 +1,30 @@
-# 小红书 `user_posted` 接口逆向
+# AI-Reverse
 
-本项目复用小红书网页当前的登录会话、Webpack API 模块和 `X-s` 签名器，调用：
+签名逆向项目集合。根目录下每个业务文件夹对应一个独立项目。
 
-```text
-GET https://edith.xiaohongshu.com/api/sns/web/v1/user_posted
-```
+| 项目 | 接口 / 算法 | 实现 | 测试 |
+| --- | --- | --- | --- |
+| [小红书 user_posted](xiaohongshu-user-posted/README.md) | X-s、X-t、X-S-Common；SDK 4.4.3 / mns0301 | Python 标准库 | 固定向量、原版对照、结构测试 |
 
-交付脚本位于：
-
-```text
-artifacts/tasks/xiaohongshu-user-posted/run/browser-repro-script.js
-```
-
-使用方式：
-
-1. 在已登录的小红书页面打开 Chrome DevTools Console。
-2. 粘贴 `browser-repro-script.js` 的全部内容并回车。
-3. 调用 `XhsUserPosted.request(...)` 或 `XhsUserPosted.all(...)`。
-
-示例：
-
-```js
-const result = await XhsUserPosted.request({
-  userId: "60bedd8f0000000001002e0e",
-  cursor: "",
-  num: 30,
-  xsecToken: "页面 URL 中的 xsec_token",
-  xsecSource: "pc_like"
-});
-```
-
-脚本依赖当前浏览器中的真实会话与站点签名模块，不接收、保存或提交 cookie。
-
-纯 Python 签名器位于：
+## 项目约定
 
 ```text
-artifacts/tasks/xiaohongshu-user-posted/run/pure_xhs_sign.py
+项目名/
+├── README.md       # 接口、逆向过程、输入、算法、用法、验证边界
+├── sign.py         # 精简纯 Python 签名；不发请求、不调用 JS / 浏览器
+├── test/           # 可选：独立测试及脱敏向量
+│   ├── __init__.py
+│   ├── test_sign.py
+│   └── vectors.json
+└── archive/        # 可选：原始逆向资料和历史实现
 ```
 
-`generate(context, pinned=None)` 可生成 `X-s`、`X-t`、`X-S-Common` 和可选的
-SSK `x6/x7`。核心算法只使用 Python 标准库；调用方需要提供同一会话的 `a1`、
-`localStorage.b1` 和可选的 `localStorage.webSsk`。
+每个项目独立运行。测试固定时间、随机数和环境状态，与已有预期值比较；记录向量来源和版本，不能只检查长度或编码可逆。
 
-示例：
+从仓库根目录运行：
 
-```python
-from pure_xhs_sign import generate
-
-result = generate({
-    "method": "GET",
-    "uri": "/api/sns/web/v1/user_posted",
-    "params": {
-        "num": 30,
-        "cursor": "",
-        "user_id": "60bedd8f0000000001002e0e",
-        "image_formats": "jpg,webp,avif",
-        "xsec_token": "页面 URL 中的 xsec_token",
-        "xsec_source": "pc_like",
-    },
-    "a1": "a1 cookie",
-    "b1": "localStorage.b1",
-    "web_ssk": "localStorage.webSsk",
-})
-print(result["headers"])
+```bash
+python -m unittest discover -s xiaohongshu-user-posted/test -v
 ```
 
-运行测试：
-
-```powershell
-npm test
-npm run verify
-```
+后续项目沿用上述结构，并在此表登记。真实会话数据放在仓库外；归档中的报告和路径属于历史记录，当前入口以项目 README 为准。
