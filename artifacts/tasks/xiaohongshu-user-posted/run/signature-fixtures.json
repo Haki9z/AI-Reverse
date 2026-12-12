@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "capturedAt": "2026-12-12T00:00:00+08:00",
+    "runtime": "Chrome + xiaohongshu.com",
+    "route": "browser-controlled-reuse"
+  },
+  "request": {
+    "method": "GET",
+    "host": "edith.xiaohongshu.com",
+    "path": "/api/sns/web/v1/user_posted",
+    "queryOrder": [
+      "num",
+      "cursor",
+      "user_id",
+      "image_formats",
+      "xsec_token",
+      "xsec_source"
+    ],
+    "signFields": [
+      "X-s",
+      "X-t",
+      "X-S-Common",
+      "x-rap-param"
+    ],
+    "additionalHeaders": [
+      "Accept",
+      "x-b3-traceid",
+      "x-xray-traceid"
+    ]
+  },
+  "normalized": {
+    "num": "String(input.num ?? 30)",
+    "cursor": "String(input.cursor ?? '')",
+    "user_id": "input.userId or input.user_id",
+    "image_formats": "String(input.imageFormats || 'jpg,webp,avif')",
+    "xsec_token": "String(input.xsecToken || '')",
+    "xsec_source": "String(input.xsecSource || '')"
+  },
+  "clock": {
+    "X-t": "Date.now() milliseconds",
+    "observedLength": 13
+  },
+  "randomness": {
+    "source": "Xiaohongshu fingerprint/signer runtime",
+    "deterministicReplay": false,
+    "reuseStrategy": "call the page's original t8 API method and signer at request time"
+  },
+  "session": {
+    "authentication": "existing logged-in browser session",
+    "cookieCopiedIntoRepository": false,
+    "requiredRuntime": [
+      "window.webpackChunkxhs_pc_web",
+      "Webpack module 25717 or full-name fallback",
+      "window.mnsv2",
+      "window.xhsFingerprintV3"
+    ]
+  },
+  "carrierMap": {
+    "user_id": ["query"],
+    "cursor": ["query", "response"],
+    "num": ["query"],
+    "image_formats": ["query"],
+    "xsec_token": ["query"],
+    "xsec_source": ["query"],
+    "X-s": ["header", "runtime"],
+    "X-t": ["header", "clock"],
+    "X-S-Common": ["header", "runtime"],
+    "x-rap-param": ["header", "fingerprint-runtime"],
+    "session": ["cookie", "storage", "runtime"]
+  },
+  "runtimeState": {
+    "moduleId": 25717,
+    "moduleExport": "t8",
+    "functionName": "getApiSnsWebV1UserPosted",
+    "signObjectKeys": ["x0", "x1", "x2", "x3", "x4", "x5", "x6", "x7"],
+    "signObjectLengths": {
+      "x3": 200,
+      "x6": 15,
+      "x7": 15
+    }
+  },
+  "syncChecks": [
+    "signer digest length is 32",
+    "X-s starts with XYS_",
+    "signObject.x3 starts with mns0301_",
+    "X-S-Common is a non-empty header generated after X-s"
+  ],
+  "output": {
+    "responseKeys": ["cursor", "notes", "hasMore"],
+    "noteCount": 31
+  },
+  "acceptance": {
+    "status": 200,
+    "bodyShape": "json",
+    "notesArray": true,
+    "paginationVerified": true,
+    "purePythonX3MatchesBrowser": true,
+    "purePythonX3Sha256": "addfd1273b990697b14c6234ef640e440e199f03fc0560df2c023821e57ec646",
+    "purePythonFullXsMatchesBrowser": true,
+    "purePythonFullXsSha256": "458703caa11e0f81b967f5f88ec8bae7235e8ef022b32030e87418ca70fd147d",
+    "purePythonXscMatchesBrowser": true,
+    "purePythonXscSha256": "474873c283c0bfd6c297b7955d2ccbeaffcdf3c32fbf1e5361060a3b81ffe1c3"
+  }
+}

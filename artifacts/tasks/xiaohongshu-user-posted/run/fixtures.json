@@ -1,9 +1,65 @@
 {
   "meta": {
-    "version": "template",
-    "phase": "PureExtraction"
+    "schemaVersion": 1,
+    "capturedAt": "2026-12-12T00:00:00+08:00",
+    "method": "browser-controlled-reuse",
+    "signatureFixture": "signature-fixtures.json"
   },
-  "input": {},
-  "intermediate": {},
-  "output": {}
+  "profile": {
+    "userId": "60bedd8f0000000001002e0e",
+    "xsecToken": "ABPMGOl898T7BFU0sxO_koNqF5lnS_ksAJYx2G_BGAFuQ=",
+    "xsecSource": "pc_like"
+  },
+  "cases": [
+    {
+      "name": "first-page",
+      "input": {
+        "num": 30,
+        "cursor": ""
+      },
+      "output": {
+        "hasMore": true,
+        "noteCount": 31,
+        "cursor": "6a8bfb91000000003300d619",
+        "status": 200
+      }
+    },
+    {
+      "name": "second-page",
+      "input": {
+        "num": 30,
+        "cursor": "6a8bfb91000000003300d619"
+      },
+      "output": {
+        "hasMore": true,
+        "noteCount": 30,
+        "cursor": "6a1415590000000008032b1c",
+        "status": 200
+      }
+    }
+  ],
+  "expected": {
+    "responseKeys": ["cursor", "notes", "hasMore"],
+    "firstNoteType": "normal"
+  },
+  "acceptance": {
+    "transport": "Chrome DevTools via js-reverse",
+    "liveRequestsSucceeded": 2,
+    "liveStatus": 200,
+    "paginationContinuity": true
+  },
+  "purePython": {
+    "implementation": "run/pure_xhs_sign.py",
+    "algorithmSelfCheck": true,
+    "x3MatchesBrowser": true,
+    "fullXsMatchesBrowser": true,
+    "xscMatchesBrowser": true,
+    "liveHeaderAcceptance": {
+      "status": 200,
+      "success": true,
+      "responseKeys": ["msg", "data", "code", "success"],
+      "noteCount": 2,
+      "requestUsed": "GET /api/sns/web/v1/user_posted?num=1"
+    }
+  }
 }

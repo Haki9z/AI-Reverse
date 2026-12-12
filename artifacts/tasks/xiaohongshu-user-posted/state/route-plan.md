@@ -2,18 +2,18 @@
 
 # 路线计划
 
-生成时间: 2026-12-11T22:49:13.312Z
+生成时间: 2026-12-12T00:23:21.092Z
 任务摘要: xiaohongshu-user-posted
 最终交付: report.md + run/*
 
 ## 当前状态
 
-- 活跃线路: A
+- 活跃线路: A, B
 - 活跃切入点: EP-001
 - VM 分诊: not-applicable
 - 执行状态: ready-to-continue
 - 可自动续跑: yes
-- 下一可执行动作: 做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。
+- 下一可执行动作: 运行 verify-once 并完成 task-close。
 - 工作区根目录: C:\Users\13973\Documents\ChatGPT\xhs
 - task-local 根目录: C:\Users\13973\Documents\ChatGPT\xhs\artifacts\tasks\xiaohongshu-user-posted
 - 产物真源根目录: C:\Users\13973\Documents\ChatGPT\xhs\artifacts\tasks\xiaohongshu-user-posted
@@ -21,14 +21,14 @@
 - 当前必须执行: yes
 - 暂停类别: none
 - 暂停原因: (none)
-- 外部情报状态: not-started
-- 外部情报查询: (none)
-- 外部情报引用数: 0
+- 外部情报状态: completed
+- 外部情报查询: 小红书 window.mnsv2 X-s mns0301 reverse github | 小红书 X-S-Common mnsv2 逆向 Python
+- 外部情报引用数: 2
 - 外部情报草案数: 0
 - 同步状态: initialized
-- claimLevel: provisional
+- claimLevel: delivered
 - acceptanceGap: (none)
-- 下一证据门: (none)
+- 下一证据门: none
 
 ## 线路定义
 
@@ -38,7 +38,7 @@
 - 输入依赖: 
 - 输出格式: 
 - 优先级: 
-- 检查点: 
+- 检查点: browser request mapped, pure Python algorithm extracted, browser byte-for-byte parity verified, server accepted pure Python X-s
 
 ### B
 
@@ -65,8 +65,8 @@
 - 最小探针: 做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。
 - 成功判据: 能明确缩窄主阻塞点，或激活下一条更高价值的切入点。
 - 失败判据: 没有带来新的可执行分歧，且不能支持下一步判断。
-- 当前状态: CANDIDATE
-- 当前结论: 
+- 当前状态: EXPANDED
+- 当前结论: 纯 Python mns0301/X-s/X-S-Common 已完成，并取得 HTTP 200 服务端接受证据。
 - 成功后: 扩展该切入点并绑定更具体的 topic。
 - 失败后: 切到下一个候选切入点。
 - 更新时间: 

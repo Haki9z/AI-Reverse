@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11T22:49:13.312Z",
+  "updatedAt": "2026-12-12T00:23:21.092Z",
   "taskId": "xiaohongshu-user-posted",
-  "phase": "Observe",
+  "phase": "Port",
   "syncStatus": "initialized",
   "activeTracks": [
     "A"
@@ -23,10 +23,10 @@
     "pauseCategory": "none",
     "pauseReason": "",
     "nextEntrypointId": "EP-001",
-    "nextPhase": "Observe",
-    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
-    "summary": "当前应直接执行 EP-001 的下一动作，不要停在状态汇报。",
-    "updatedAt": "2026-12-11T22:46:33.281Z",
+    "nextPhase": "Port",
+    "nextExecutableAction": "运行 verify-once 并完成 task-close。",
+    "summary": "纯 Python 签名已通过逐字节对照、单测和 HTTP 200 服务端接受，进入最终 verify/close。",
+    "updatedAt": "2026-12-12T00:23:21.092Z",
     "discipline": {
       "workspaceRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs",
       "skillRoot": "C:\\Users\\13973\\.codex\\skills\\web-reverse",
@@ -55,9 +55,14 @@
       "inputs": "",
       "output": "",
       "priority": "",
-      "checkpoints": [],
-      "status": "PENDING",
-      "nextStep": "A1",
+      "checkpoints": [
+        "browser request mapped",
+        "pure Python algorithm extracted",
+        "browser byte-for-byte parity verified",
+        "server accepted pure Python X-s"
+      ],
+      "status": "DONE",
+      "nextStep": "DONE",
       "updatedAt": ""
     },
     {
@@ -86,9 +91,13 @@
       "probe": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
       "successCriteria": "能明确缩窄主阻塞点，或激活下一条更高价值的切入点。",
       "failureCriteria": "没有带来新的可执行分歧，且不能支持下一步判断。",
-      "status": "CANDIDATE",
-      "resultSummary": "",
-      "evidenceRefs": [],
+      "status": "EXPANDED",
+      "resultSummary": "纯 Python mns0301/X-s/X-S-Common 已完成，并取得 HTTP 200 服务端接受证据。",
+      "evidenceRefs": [
+        "run/pure_xhs_sign.py",
+        "run/fixtures.json",
+        "run/signature-fixtures.json"
+      ],
       "nextOnSuccess": "扩展该切入点并绑定更具体的 topic。",
       "nextOnFailure": "切到下一个候选切入点。",
       "updatedAt": "",
@@ -127,6 +136,105 @@
       "sourceEntrypoint": "EP-001",
       "discoveredAt": "",
       "content": "调用链为 async/User.e89f7325.js:fetchNotes → vendor-dynamic.80f8fc33.js:getApiSnsWebV1UserPosted → 21403.dJ HTTP client；签名由 xhsSign 使用 window.mnsv2 生成 X-s，并补 X-t。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-004",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "可通过向 window.webpackChunkxhs_pc_web 推入探针 chunk 取得 __webpack_require__，再调用模块 25717 的 t8；生成函数参数必须放在 { params: {...} }，顶层字段不会进入 query。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-005",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "已验证 __xhsRequire(25717).t8({params:{num,cursor,user_id,image_formats,xsec_token,xsec_source}}) 在登录浏览器中返回 31 条 notes，响应字段为 cursor/notes/hasMore。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-006",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "用户明确要求最终交付纯 Python 签名算法，浏览器桥接降为中间证据；主模式升级为纯算法提取，需复现 window.mnsv2 与 X-S-Common。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-007",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "mns0301 当前 4.4.3 页面载荷已逐字节复现；相对旧 xhshow 配置，ENV_CHECKS_DEFAULT[7] 必须为 2，其余 payload/XOR/x3 自定义 Base64 一致。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-008",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "X-S-Common 明文字段为 s0,s1,x0..x12；x5=a1、x8=localStorage.b1、x9=JS CRC32、x12=请求毫秒时间戳;页面加载毫秒时间戳。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-009",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "X-s 的 x6/x7 已确认：x7=base64(nonce4+sha1(ssk+nonce)+ssk[32:])，x6=base64(sha1(md5(content)+x7_bytes))，SSK 来自 localStorage.webSsk。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-010",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "纯 Python 已逐字节复现当前浏览器 x3（SHA-256 addfd127...）和含 x6/x7 的完整 X-s（SHA-256 458703ca...）。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-011",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "纯 Python X-S-Common 使用同一 b1 与 x12 时与浏览器输出逐字节一致（SHA-256 474873c2...），x9 的 JS CRC32 已验证。",
+      "verification": "",
+      "impact": "",
+      "action": "",
+      "confidence": "provisional"
+    },
+    {
+      "id": "CLUE-012",
+      "sourceTrack": "",
+      "sourceEntrypoint": "EP-001",
+      "discoveredAt": "",
+      "content": "服务端验收通过：在浏览器会话中使用纯 Python 生成的 X-s 发起 user_posted 请求，返回 HTTP 200、success=true，data.notes 有 2 条。",
       "verification": "",
       "impact": "",
       "action": "",

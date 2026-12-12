@@ -1,0 +1,28 @@
+# signature input map
+
+- 请求方法：`GET`
+- 路径：`/api/sns/web/v1/user_posted`
+- 目标主机：`edith.xiaohongshu.com`
+- query 参数：`num`、`cursor`、`user_id`、`image_formats`、`xsec_token`、`xsec_source`
+- 请求头中的签名载体：`X-s`、`X-t`、`X-S-Common`、`x-rap-param`
+- `X-t`：毫秒时间戳，由 `Date.now()` 生成
+- canonical string：path + query；值按 JavaScript `encodeURIComponent` 风格编码，逗号保留
+- digest：`md5(canonical)`，32 位小写十六进制
+- mns0301 明文：144 字节
+- 明文布局：4 字节版本、4 字节随机种子、8 字节时间戳、8 字节页面加载时间戳、4 字节序号、4 字节 window 属性数、4 字节 URI 长度
+- 摘要区：MD5 前 8 字节逐字节异或随机种子低 8 位
+- 会话区：1 字节 a1 长度 + 52 字节 a1；1 字节 appId 长度 + 10 字节 appId
+- 环境区：16 字节固定版本/校验数据，其中第二字节为 `seed_byte XOR 0x73`
+- a3 区：`[2,97,51,16]` + 16 字节自定义哈希；哈希输入为 `timestamp_le64 + md5(path)`
+- 当前版本关键修正：环境校验序列中的第 8 个有效值为 `2`
+- 混淆层：144 字节明文与固定 144 字节 XOR key 异或
+- `x3` 编码：`mns0301_` + 自定义 Base64
+- `X-s` 外层：`XYS_` + 自定义 Base64(UTF-8 紧凑 JSON)
+- `X-s` 字段：`x0=4.4.3`、`x1=xhs-pc-web`、`x2=Windows`、`x3=mns0301_...`、`x4` GET 为空/POST 为 `object`、`x5=digest`
+- SSK `x7`：`base64(nonce4 + sha1(ssk + nonce) + ssk[32:])`
+- SSK `x6`：`base64(sha1(md5_bytes + x7_bytes))`
+- `X-S-Common` 字段：`s0,s1,x0..x12`；`x5=a1`、`x8=localStorage.b1`、`x9=JS CRC32`、`x12=当前毫秒;页面加载毫秒`
+- session carrier：cookie 中的 `a1`、localStorage 中的 `b1` 与 `webSsk`
+- 请求验收条件：纯 Python `X-s` 实测 HTTP 200、`success=true`
+- 纯算实现：`run/pure_xhs_sign.py`
+- 浏览器桥接实现：`run/browser-repro-script.js`

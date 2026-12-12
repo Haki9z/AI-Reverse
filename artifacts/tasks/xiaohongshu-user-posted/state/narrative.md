@@ -5,27 +5,30 @@
 # 报告叙事
 
 ## 逆向分析过程
-<!-- 还原链路叙事：入口定位手法 → 关键取证点 → 逐步还原的关键决策/试错；即便无 pivot 也写出 3~6 个关键节点。 -->
-<!-- 例如：- 从 XHR 面板定位到 X-Sign header，回溯调用栈锁定 load.min.js:t() 为签名入口 -->
+- 从 `user_posted` 的 XHR initiator 定位到 `fetchNotes`、`getApiSnsWebV1UserPosted` 和站点 HTTP client。
+- 在页面主上下文包装 `window.mnsv2` 与 XHR，捕获 canonical string、32 位摘要、`x3`、`X-t`、`X-S-Common` 和 SSK 证明字段。
+- 通过 Webpack 探针取得 require，直接调用模块 `25717.t8`，确认 `{ params: {...} }` 参数包装并取得真实分页响应。
+- 使用公开的 MIT 许可 xhshow 资料作为路线参照，但保留当前页面抓包作为最终算法基准。
+- 对比 144 字节明文后发现当前版本环境校验第 8 位不同；修正后 `x3` 和完整 `X-s` 与浏览器逐字节一致。
 
 ## 主要算法说明
-<!-- 结构化骨架，逐项写清（route-ready 及以上强烈建议非空；reportDepth=deep 时为硬门槛，阻断 closeout/verify）： -->
-<!-- 示例：- 算法家族与判定依据：HMAC-SHA256，依据 crypto.subtle.sign 参数 + 32 字节输出 -->
-<!-- 示例：- 输入清单：ts(时间戳) / nonce(随机) / body(请求体) / uid(会话态) -->
-<!-- 示例：- 归一化规则：字段按 key 升序，& 连接，URL-encode 后小写 -->
-<!-- 示例：- 密钥材料：key 硬编码于 load.min.js，iv 由 ts 派生 -->
-<!-- 示例：- 输出与 carrier：base64 后放入 X-Sign header -->
-<!-- 示例：- 真实样例（脱敏）：输入 {ts:1700,...} → 输出 X-Sign: ab12.. -->
-<!-- 示例：- 最小伪代码：canonical=sort(params); sign=base64(hmac_sha256(key, canonical)) -->
-<!-- 示例：- 数据流图：ts+nonce+body → sort → canonical → HMAC(key) → base64 → X-Sign -->
+- 算法家族与判定依据：`mns0301` 使用固定 144 字节载荷、自定义哈希和两套独立 Base64 字母表。
+- 输入清单：path、按原顺序编码的 query、`a1`、毫秒时间戳、32 位随机种子、页面加载时间、序号、window 属性数、可选 `webSsk`。
+- 归一化规则：GET canonical 为 path 加 `?query`；值按 JavaScript `encodeURIComponent` 风格编码，逗号不编码。
+- 摘要规则：`x5=md5(canonical)`；x3 嵌入 `md5(canonical)[0:8] XOR seed_byte`，a3 使用 `timestamp_le64 + md5(path)`。
+- 混淆与 carrier：144 字节明文与固定 key 异或，随后用 x3 Base64 字母表编码；外层 JSON 再用另一套 Base64 字母表编码。
+- 会话证明：`x7=base64(nonce4+sha1(ssk+nonce)+ssk[32:])`，`x6=base64(sha1(md5_bytes+x7_bytes))`。
+- X-S-Common：`x5=a1`、`x8=localStorage.b1`、`x9=JS CRC32`、`x12=当前毫秒;页面加载毫秒`。
+- 数据流：request params → canonical → MD5 → 144-byte mns0301 → XOR → x3 Base64 → XYS JSON → X-s。
 
 ## 难点与对抗
-<!-- 复盘「卡哪 → 怎么破 → 对抗什么」： -->
-<!-- 示例：- 保护清单：debugger 死循环反调试 / 字符串数组混淆 -->
-<!-- 示例：- 卡点→突破→验证：debugger 拦截 → 重写 Function.prototype.constructor → DevTools 可正常断点 -->
-<!-- 示例：- 残余风险：仅绕过了 setInterval 反调试，定时刷新型未覆盖 -->
+- 保护清单：Webpack 异步模块、JSVMP mnsv2、自定义 Base64 字母表、动态 `b1`、SSK 会话证明和 `x-rap-param`。
+- 卡点与突破：直接尝试静态请求会丢失签名；先定位官方 HTTP client，再用签名 hook 和明文载荷对照锁定每一段。
+- 当前版本差异：公开实现使用较旧的环境校验值；页面样本显示第 8 个有效校验值为 2，修正后逐字节一致。
+- 残余风险：`b1` 会刷新，`x-rap-param` 是独立风控头；生产调用应使用同一会话的新鲜 `b1`，需要完整协议时还要生成或复用 `x-rap-param`。
 
 ## 调用示例
-<!-- 自包含补充说明（依赖/安装/完整请求响应等），结构化字段由 deliveryRequirements + run/ 成品脚本自动渲染： -->
-<!-- 示例：- 依赖：pip install pycryptodome -->
-<!-- 示例：- 完整请求：POST https://api.example.com/x  headers: X-Sign=.. body: {..} → 200 {code:0} -->
+- 依赖与安装命令：仅使用 Python 3.10+ 标准库，无需安装依赖。
+- 完整运行命令：`C:\Users\13973\anaconda3\python.exe artifacts\tasks\xiaohongshu-user-posted\run\pure_xhs_sign.py --context-file context.json`
+- 输入：同一会话的 `a1`、`localStorage.b1`、可选 `localStorage.webSsk` 和 `user_posted` query 参数。
+- 输出 / 响应摘要：`X-s` 以 `XYS_` 开头，`X-S-Common` 解码后含 `x0..x12`，服务端返回 HTTP 200 且 `success=true`。

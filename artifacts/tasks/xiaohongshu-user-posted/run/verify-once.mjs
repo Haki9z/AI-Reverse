@@ -19,6 +19,113 @@ const workspaceRoot = configuredWorkspaceRoot && fs.existsSync(configuredWorkspa
   ? path.resolve(configuredWorkspaceRoot)
   : path.resolve(taskDir, "..", "..", "..");
 
+function fail(prefix, result) {
+  console.error(prefix);
+  if (result?.error) {
+    console.error(`- ${result.error.message}`);
+  }
+  for (const message of [result?.stdout, result?.stderr].filter(Boolean)) {
+    console.error(message.trim());
+  }
+  process.exit(1);
+}
+
+const fixturePath = path.join(scriptDir, "fixtures.json");
+const signatureFixturePath = path.join(scriptDir, "signature-fixtures.json");
+const algorithmFixturePath = path.join(scriptDir, "algorithm-fixtures.json");
+const fixtures = JSON.parse(fs.readFileSync(fixturePath, "utf8"));
+const signatureFixtures = JSON.parse(fs.readFileSync(signatureFixturePath, "utf8"));
+
+if (fixtures.acceptance?.liveStatus !== 200 || fixtures.acceptance?.paginationContinuity !== true) {
+  fail("verify-once: live request fixture is incomplete");
+}
+if (fixtures.cases?.length < 2 || signatureFixtures.request?.signFields?.length < 1) {
+  fail("verify-once: pagination or signature fixture is incomplete");
+}
+if (signatureFixtures.session?.cookieCopiedIntoRepository !== false) {
+  fail("verify-once: repository fixture must not contain raw cookies");
+}
+if (
+  fixtures.purePython?.liveHeaderAcceptance?.status !== 200 ||
+  fixtures.purePython?.liveHeaderAcceptance?.success !== true ||
+  fixtures.purePython?.x3MatchesBrowser !== true ||
+  fixtures.purePython?.fullXsMatchesBrowser !== true ||
+  fixtures.purePython?.xscMatchesBrowser !== true
+) {
+  fail("verify-once: pure Python browser-conformance evidence is incomplete");
+}
+
+const unitTests = spawnSync(
+  process.execPath,
+  ["--test", path.join(scriptDir, "tests", "user-posted-bridge.test.mjs")],
+  {
+    cwd: workspaceRoot,
+    env: process.env,
+    encoding: "utf8",
+    timeout: 30000
+  }
+);
+if (unitTests.error || unitTests.status !== 0 || !String(unitTests.stdout || "").trim()) {
+  fail("verify-once: browser bridge tests failed", unitTests);
+}
+
+const pythonCandidates = [
+  process.env.XHS_PYTHON,
+  "C:\\Users\\13973\\anaconda3\\python.exe",
+  "python",
+  "python3"
+].filter(Boolean);
+const python = pythonCandidates.find((candidate) => {
+  const probe = spawnSync(candidate, ["--version"], { encoding: "utf8", timeout: 10000 });
+  return !probe.error && probe.status === 0;
+});
+if (!python) {
+  fail("verify-once: Python 3 interpreter was not found");
+}
+
+const pythonTests = spawnSync(
+  python,
+  [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    path.join(scriptDir, "tests"),
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  {
+    cwd: workspaceRoot,
+    env: process.env,
+    encoding: "utf8",
+    timeout: 30000
+  }
+);
+if (pythonTests.error || pythonTests.status !== 0) {
+  fail("verify-once: pure Python unit tests failed", pythonTests);
+}
+
+const algorithmCheck = spawnSync(
+  python,
+  [
+    path.resolve(skillRoot, "scripts", "verify", "verify-algo.py"),
+    "--impl",
+    path.join(scriptDir, "tests", "pure_xhs_fixture_adapter.py"),
+    "--fixtures",
+    algorithmFixturePath
+  ],
+  {
+    cwd: workspaceRoot,
+    env: process.env,
+    encoding: "utf8",
+    timeout: 30000
+  }
+);
+if (algorithmCheck.error || algorithmCheck.status !== 0) {
+  fail("verify-once: deterministic algorithm self-check failed", algorithmCheck);
+}
+
 process.env.WEB_REVERSE_SKILL_ROOT = skillRoot;
 process.env.WEB_REVERSE_WORKSPACE_ROOT = workspaceRoot;
 
@@ -38,7 +145,11 @@ if (!result.ok) {
   process.exit(1);
 }
 
-console.log("verify-once: passed");
+console.log("verify-once: browser bridge tests passed");
+console.log("verify-once: pure Python tests passed");
+console.log("verify-once: deterministic algorithm self-check passed");
+console.log("verify-once: live fixture invariants passed");
+console.log("verify-once: formal validation passed");
 
 if (!validateOnly) {
   const closeout = spawnSync(process.execPath, [closeoutScript], {

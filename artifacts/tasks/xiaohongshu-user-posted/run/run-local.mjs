@@ -1,2 +1,12 @@
-console.log("[run-local] execute env/entry.js before adding runtime-specific logic");
-console.log("[run-local] log the first divergence and update report.md after each patch");
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const runDir = path.dirname(fileURLToPath(import.meta.url));
+const result = spawnSync(
+  process.execPath,
+  [path.join(runDir, "local-repro-example.js")],
+  { stdio: "inherit" }
+);
+
+process.exit(result.status ?? 1);

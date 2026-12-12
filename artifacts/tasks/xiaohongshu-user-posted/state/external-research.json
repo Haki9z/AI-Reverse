@@ -1,45 +1,111 @@
 {
-  "generatedAt": "2026-12-11T22:49:13.314Z",
-  "status": "not-started",
-  "provider": "",
+  "generatedAt": "2026-12-12T00:00:00+08:00",
+  "status": "completed",
+  "provider": "web",
   "mode": "auto",
-  "searchRounds": 0,
-  "triggerSignals": [],
+  "searchRounds": 2,
+  "triggerSignals": [
+    "signature",
+    "JSVMP signer"
+  ],
   "sourceTypesPreferred": [
     "official-docs",
     "github",
     "issue",
     "public-analysis"
   ],
-  "sourceTypesUsed": [],
-  "confidence": 0,
-  "lastDecisionSummary": "",
-  "lastAppliedAt": "",
+  "sourceTypesUsed": [
+    "github",
+    "public-python-package",
+    "public-analysis"
+  ],
+  "confidence": 0.9,
+  "lastDecisionSummary": "采纳公开算法骨架，以当前浏览器样本修正版本差异并完成服务端验收。",
+  "lastAppliedAt": "2026-12-12T00:00:00+08:00",
   "policy": {
-    "policyPath": "",
-    "policyVersion": "",
-    "lastEvaluatedAt": "",
+    "policyPath": "docs/reference/search-decision-policy.md",
+    "policyVersion": "1",
+    "lastEvaluatedAt": "2026-12-12T00:00:00+08:00",
     "mode": "auto",
-    "decision": "not-evaluated",
-    "reasons": [],
-    "searchabilityScore": 0,
+    "decision": "search-completed",
+    "reasons": [
+      "known mns0301 provider",
+      "public implementations available"
+    ],
+    "searchabilityScore": 0.9,
     "metrics": {}
   },
-  "queries": [],
-  "queryStats": [],
+  "queries": [
+    "小红书 window.mnsv2 X-s mns0301 reverse github",
+    "小红书 X-S-Common mnsv2 逆向 Python"
+  ],
+  "queryStats": [
+    {
+      "query": "小红书 window.mnsv2 X-s mns0301 reverse github",
+      "provider": "web",
+      "hit": true
+    },
+    {
+      "query": "小红书 X-S-Common mnsv2 逆向 Python",
+      "provider": "web",
+      "hit": true
+    }
+  ],
   "featureBundle": {
-    "hosts": [],
-    "urlPathHints": [],
-    "keywords": [],
-    "functionNames": [],
-    "routeTracks": [],
-    "topicHints": []
+    "hosts": [
+      "edith.xiaohongshu.com",
+      "www.xiaohongshu.com"
+    ],
+    "urlPathHints": [
+      "/api/sns/web/v1/user_posted"
+    ],
+    "keywords": [
+      "mns0301",
+      "X-s",
+      "X-S-Common",
+      "webSsk"
+    ],
+    "functionNames": [
+      "window.mnsv2",
+      "seccore_signv2",
+      "xhsSign"
+    ],
+    "routeTracks": [
+      "signature",
+      "jsvmp"
+    ],
+    "topicHints": [
+      "signature",
+      "jsvmp",
+      "session"
+    ]
   },
-  "results": [],
-  "resultDigest": [],
-  "adoptedFindings": [],
+  "results": [
+    {
+      "title": "xhshow",
+      "url": "https://github.com/Cloxl/xhshow",
+      "sourceType": "github"
+    },
+    {
+      "title": "xhshow-ts",
+      "url": "https://unpkg.com/@ikenxuan/xhshow-ts@1.2.0/dist/index.mjs",
+      "sourceType": "public-python-package"
+    }
+  ],
+  "resultDigest": [
+    "[object Object]"
+  ],
+  "adoptedFindings": [
+    "144-byte payload layout",
+    "XOR key",
+    "x3 and outer Base64 alphabets",
+    "x6/x7 SSK proof formula",
+    "X-S-Common schema"
+  ],
   "rejectedFindings": [],
-  "openQuestions": [],
+  "openQuestions": [
+    "x-rap-param 仍需单独生成或在浏览器会话内复用"
+  ],
   "candidateEntrypoints": [],
   "probeDrafts": [],
   "reconciliation": {
@@ -51,5 +117,7 @@
     },
     "suggestions": []
   },
-  "notes": []
+  "notes": [
+    "外部实现仅作路线参考，最终以当前页面逐字节样本为准。"
+  ]
 }

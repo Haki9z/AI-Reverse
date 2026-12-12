@@ -1,18 +1,18 @@
 {
   "taskId": "xiaohongshu-user-posted",
-  "phase": "Observe",
-  "protectionTier": "T0",
+  "phase": "Port",
+  "protectionTier": "T2",
   "runtime": {
-    "browser": "unknown",
-    "bundleSystem": "unknown",
+    "browser": "Chrome 158 / js-reverse",
+    "bundleSystem": "webpack + JSVMP (mns0301)",
     "wasmPresent": false
   },
   "browserSession": {
     "strategy": "single-instance",
     "browserInstanceId": "",
-    "attached": false,
-    "authenticated": false,
-    "reusedSession": false,
+    "attached": true,
+    "authenticated": true,
+    "reusedSession": true,
     "reloginRequired": false,
     "pinnedMcp": "js-reverse",
     "pinnedMcpSource": "cli",
@@ -26,17 +26,18 @@
     "cluesPath": "state/clues.md",
     "progressPath": "state/progress.md",
     "activeTracks": [
-      "A"
+      "A",
+      "B"
     ],
     "activeEntrypoints": [
       "EP-001"
     ],
     "executionStatus": "ready-to-continue",
     "nextEntrypointId": "EP-001",
-    "nextExecutableAction": "做一次最小观测：hook / input-boundary diff / request initiator trace 三选一，先确认下一刀切在哪条链路。",
+    "nextExecutableAction": "运行 verify-once 并完成 task-close。",
     "pauseCategory": "none",
     "pauseReason": "",
-    "lastAdvancedAt": "2026-12-11T22:46:33.281Z",
+    "lastAdvancedAt": "2026-12-12T00:23:21.092Z",
     "executionDiscipline": {
       "workspaceRoot": "C:\\Users\\13973\\Documents\\ChatGPT\\xhs",
       "skillRoot": "C:\\Users\\13973\\.codex\\skills\\web-reverse",
@@ -65,37 +66,122 @@
     }
   },
   "externalRefs": {
-    "searchStatus": "not-started",
-    "searchProvider": "",
+    "searchStatus": "completed",
+    "searchProvider": "web",
     "searchMode": "auto",
-    "searchRounds": 0,
-    "triggerSignals": [],
+    "searchRounds": 2,
+    "triggerSignals": [
+      "signature",
+      "JSVMP signer"
+    ],
     "sourceTypesPreferred": [
       "official-docs",
       "github",
       "issue",
       "public-analysis"
     ],
-    "sourceTypesUsed": [],
-    "lastQueries": [],
-    "queryStats": [],
-    "featureBundle": {},
-    "matchedRefs": [],
-    "decisions": [],
-    "resultDigest": [],
-    "openQuestions": [],
-    "adoptedFindings": [],
+    "sourceTypesUsed": [
+      "github",
+      "public-python-package",
+      "public-analysis"
+    ],
+    "lastQueries": [
+      "小红书 window.mnsv2 X-s mns0301 reverse github",
+      "小红书 X-S-Common mnsv2 逆向 Python"
+    ],
+    "queryStats": [
+      {
+        "query": "小红书 window.mnsv2 X-s mns0301 reverse github",
+        "provider": "web",
+        "hit": true
+      },
+      {
+        "query": "小红书 X-S-Common mnsv2 逆向 Python",
+        "provider": "web",
+        "hit": true
+      }
+    ],
+    "featureBundle": {
+      "hosts": [
+        "edith.xiaohongshu.com",
+        "www.xiaohongshu.com"
+      ],
+      "urlPathHints": [
+        "/api/sns/web/v1/user_posted"
+      ],
+      "keywords": [
+        "mns0301",
+        "X-s",
+        "X-S-Common",
+        "webSsk"
+      ],
+      "functionNames": [
+        "window.mnsv2",
+        "seccore_signv2",
+        "xhsSign"
+      ],
+      "routeTracks": [
+        "signature",
+        "jsvmp"
+      ],
+      "topicHints": [
+        "signature",
+        "jsvmp",
+        "session"
+      ]
+    },
+    "matchedRefs": [
+      {
+        "title": "xhshow",
+        "url": "https://github.com/Cloxl/xhshow",
+        "sourceType": "github"
+      },
+      {
+        "title": "xhshow-ts",
+        "url": "https://unpkg.com/@ikenxuan/xhshow-ts@1.2.0/dist/index.mjs",
+        "sourceType": "public-python-package"
+      }
+    ],
+    "decisions": [
+      {
+        "decision": "adopt-with-current-browser-patch",
+        "reason": "公开实现确认 mns0301 载荷结构；当前页面要求环境校验第 8 位为 2，已用逐字节样本修正。"
+      }
+    ],
+    "resultDigest": [
+      {
+        "title": "mns0301 144-byte payload and custom Base64",
+        "usable": true
+      },
+      {
+        "title": "X-S-Common x0..x12 and SSK proof",
+        "usable": true
+      }
+    ],
+    "openQuestions": [
+      "x-rap-param 仍需单独生成或在浏览器会话内复用"
+    ],
+    "adoptedFindings": [
+      "144-byte payload layout",
+      "XOR key",
+      "x3 and outer Base64 alphabets",
+      "x6/x7 SSK proof formula",
+      "X-S-Common schema"
+    ],
     "rejectedFindings": [],
-    "confidence": 0,
-    "lastDecisionSummary": "",
+    "confidence": 0.9,
+    "lastDecisionSummary": "采纳公开算法骨架，以当前浏览器样本修正版本差异并完成服务端验收。",
     "policy": {
-      "policyPath": "",
-      "policyVersion": "",
-      "lastEvaluatedAt": "",
+      "policyPath": "docs/reference/search-decision-policy.md",
+      "policyVersion": "1",
+      "lastEvaluatedAt": "2026-12-12T00:00:00+08:00",
       "mode": "auto",
-      "decision": "not-evaluated",
-      "reasons": [],
-      "searchabilityScore": 0,
+      "decision": "search-completed",
+      "reasons": [
+        "known mns0301 provider",
+        "public implementations available"
+      ],
+      "searchabilityScore": 0.9,
       "metrics": {}
     },
     "entrypointDrafts": [],
@@ -109,71 +195,137 @@
       },
       "suggestions": []
     },
-    "lastAppliedAt": "",
-    "notes": [],
-    "lastSearchRound": 0
+    "lastAppliedAt": "2026-12-12T00:00:00+08:00",
+    "notes": [
+      "外部实现仅作路线参考，最终以当前页面逐字节样本为准。"
+    ],
+    "lastSearchRound": 5
   },
   "taskPacks": {
-    "mode": "core-only",
-    "selectedTopics": [],
-    "selectedExtensions": [],
-    "activatedTopics": [],
-    "activatedExtensions": [],
+    "mode": "selected-topic-packs",
+    "selectedTopics": [
+      "signature",
+      "bundle-loader",
+      "storage"
+    ],
+    "selectedExtensions": [
+      "signature.json",
+      "bundle-loader.json",
+      "storage.json"
+    ],
+    "activatedTopics": [
+      "signature",
+      "bundle-loader",
+      "storage"
+    ],
+    "activatedExtensions": [
+      "signature.json",
+      "bundle-loader.json",
+      "storage.json",
+      "signature.json",
+      "bundle-loader.json",
+      "storage.json"
+    ],
     "explicitTopics": [],
     "explicitExtensions": []
   },
   "targetContext": {
-    "objective": "",
-    "targetActionDescription": "replace-with-real-trigger-action",
-    "targetUrlPatterns": [],
-    "targetKeywords": [],
-    "targetFunctionNames": [],
+    "objective": "还原小红书 user_posted 请求的纯 Python X-s、X-S-Common 与可选 x6/x7 签名，并通过当前登录会话的服务端接受验证。",
+    "targetActionDescription": "GET https://edith.xiaohongshu.com/api/sns/web/v1/user_posted",
+    "targetUrlPatterns": [
+      "https://edith.xiaohongshu.com/api/sns/web/v1/user_posted*",
+      "https://www.xiaohongshu.com/user/profile/*"
+    ],
+    "targetKeywords": [
+      "user_posted",
+      "mns0301",
+      "X-s",
+      "X-S-Common"
+    ],
+    "targetFunctionNames": [
+      "window.mnsv2",
+      "seccore_signv2",
+      "xhsSign",
+      "getApiSnsWebV1UserPosted"
+    ],
     "targetTimeWindow": "",
     "targetBundleHints": [],
-    "protectionHints": [],
-    "loginRequirements": [],
-    "timeoutPolicy": "",
-    "retryPolicy": "",
-    "inputTarget": ""
+    "protectionHints": [
+      "JSVMP signer",
+      "custom Base64 alphabets",
+      "stateful SSK proof",
+      "dynamic b1 fingerprint"
+    ],
+    "loginRequirements": [
+      "valid a1 cookie",
+      "valid browser session",
+      "localStorage.b1 for X-S-Common",
+      "optional localStorage.webSsk for x6/x7"
+    ],
+    "timeoutPolicy": "Use fresh millisecond timestamps; do not replay stale signatures.",
+    "retryPolicy": "Regenerate timestamp, seed and SSK nonce on retry.",
+    "inputTarget": "run/pure_xhs_sign.py"
   },
   "validation": {
-    "status": "not-started",
-    "lastVerifiedAt": "",
-    "notes": []
+    "status": "passed",
+    "lastVerifiedAt": "2026-12-12T00:26:22.998Z",
+    "notes": [
+      "formal one-shot validation passed",
+      "warning: report.md narrative 建议用中文；line 18: deliverableTier: pure-python-browser-accepted | line 139: request params → canonical → MD5 → 144-byte mns0301 → XOR → x3 Base64 → XYS JSON → X-s。"
+    ]
   },
   "taskContract": {
-    "objective": "",
-    "nonNegotiables": [],
-    "deliverableTier": "generic-acceptance",
-    "completionCriteria": [],
-    "disallowedFallbacks": [],
-    "intermediateStatesNotDelivery": [],
-    "status": "draft",
+    "objective": "提供不依赖浏览器和第三方加密库的纯 Python 签名器，生成 user_posted 所需的 X-s/X-t/X-S-Common，并支持 webSsk 的 x6/x7。",
+    "nonNegotiables": [
+      "不得保存或提交原始 cookie、b1 或 webSsk",
+      "每次代码改动必须提交 Git",
+      "每次交付必须通过 Node、Python 和算法自检",
+      "签名算法必须与当前浏览器样本逐字节一致"
+    ],
+    "deliverableTier": "pure-python-browser-accepted",
+    "completionCriteria": [
+      "纯 Python 生成的 x3 与浏览器给定共同随机输入时逐字节一致",
+      "完整 X-s 与浏览器一致",
+      "X-S-Common 与浏览器一致",
+      "纯 Python X-s 请求返回 HTTP 200 且 success=true"
+    ],
+    "disallowedFallbacks": [
+      "把浏览器桥接冒充纯 Python 交付",
+      "提交原始会话 token",
+      "把本地载荷可解码冒充服务端接受"
+    ],
+    "intermediateStatesNotDelivery": [
+      "浏览器直调 t8",
+      "仅生成载荷",
+      "仅测试字符串长度",
+      "仅本地解码"
+    ],
+    "status": "active",
     "knowledgeGap": false
   },
   "executionModel": {
     "system": "task-contract-driven",
-    "currentState": "Observe",
-    "taskMode": "pending-mode-selection",
-    "fallbackMode": "",
-    "primaryTopic": "pending-topic-selection",
+    "currentState": "Port",
+    "taskMode": "本地复现 / Port",
+    "fallbackMode": "纯算法提取",
+    "primaryTopic": "signature",
     "secondaryTopics": [],
     "primaryEntrypoint": "EP-001",
-    "microRoute": "",
-    "experimentClass": "",
-    "roundBudget": 2,
-    "roundsConsumed": 0,
-    "highValueEvidenceGoal": "",
-    "lastHighValueEvidence": "",
-    "nextUpgradeGate": "",
+    "microRoute": "mns0301 payload -> custom base64 -> SSK proof",
+    "experimentClass": "pure-python-port",
+    "roundBudget": 6,
+    "roundsConsumed": 4,
+    "highValueEvidenceGoal": "纯 Python 输出被服务端接受",
+    "lastHighValueEvidence": "纯 Python X-s 请求返回 HTTP 200，success=true，notes=2",
+    "nextUpgradeGate": "formal verify-once 通过",
     "stopLossCondition": "同类路线连续两轮无新增高价值证据时必须 retrospective / pivot。",
     "controlSources": {
       "currentState": "legacy-untrusted",
       "primaryEntrypoint": "unset",
-      "taskMode": "derived",
+      "taskMode": "explicit",
       "fallbackMode": "unset",
-      "primaryTopic": "derived",
-      "secondaryTopics": "unset",
+      "primaryTopic": "explicit",
+      "secondaryTopics": "explicit",
       "microRoute": "unset",
       "experimentClass": "unset",
       "roundBudget": "explicit",
@@ -192,40 +344,71 @@
       "permitReason": "",
       "reviewedAt": ""
     },
-    "lastProgressRound": 0,
-    "progressionRounds": 0,
-    "progressClueBaseline": 0,
-    "searchProgressBaseline": 0
+    "lastProgressRound": 5,
+    "progressionRounds": 7,
+    "progressClueBaseline": 12,
+    "searchProgressBaseline": 2,
+    "solverSignatureBaseline": "8c78612752630c4d984a522394385d23dd895979"
   },
   "acceptanceModel": {
-    "claimLevel": "provisional",
+    "claimLevel": "delivered",
     "acceptanceGap": "",
-    "nextEvidenceGate": "",
-    "acceptancePath": "",
+    "nextEvidenceGate": "none",
+    "acceptancePath": "浏览器抓包得到共同输入样本；纯 Python 生成 x3/X-s/X-S-Common；当前登录会话实测 HTTP 200 且 success=true",
     "validators": [
       "generic-contract"
     ],
     "userRejectedApproaches": [],
     "prohibitedIntermediateSignals": [],
     "completionBlockedBy": [],
-    "canClaimDelivered": false,
-    "acceptanceGapDefined": false,
-    "claimLevelHistory": []
+    "canClaimDelivered": true,
+    "acceptanceGapDefined": true,
+    "claimLevelHistory": [
+      {
+        "claimLevel": "acceptance-ready",
+        "reason": "browser byte-for-byte parity and live HTTP 200 evidence"
+      },
+      {
+        "claimLevel": "delivered",
+        "reason": "npm test, verify-algo, and verify-once all passed"
+      }
+    ]
   },
   "firstDivergence": {
-    "status": "not-recorded",
-    "location": "",
-    "notes": []
+    "status": "resolved",
+    "location": "mns0301 env check byte",
+    "notes": [
+      "初始公开实现使用 ENV_CHECKS_DEFAULT[7]=0",
+      "当前页面样本要求该异或结果为 0x81，因此对应检查值为 2",
+      "修正后 144 字节载荷和 x3 与页面逐字节一致"
+    ]
   },
-  "successCriteria": [],
+  "successCriteria": [
+    {
+      "text": "x3 与浏览器固定输入样本逐字节一致",
+      "status": "passed"
+    },
+    {
+      "text": "完整 X-s 含 x6/x7 与浏览器一致",
+      "status": "passed"
+    },
+    {
+      "text": "X-S-Common 与浏览器一致",
+      "status": "passed"
+    },
+    {
+      "text": "纯 Python X-s 请求被服务端接受",
+      "status": "passed"
+    }
+  ],
   "deliveryRequirements": {
-    "localReproductionRequested": false,
+    "localReproductionRequested": true,
     "apiCallExampleRequired": false,
     "reportDepth": "standard"
   },
   "boundaries": {
-    "activeTriggerAllowed": false,
-    "breakpointAllowed": false,
+    "activeTriggerAllowed": true,
+    "breakpointAllowed": true,
     "forbiddenActions": []
   },
   "roots": {
@@ -237,5 +420,54 @@
     "bridgedScripts": []
   },
   "createdAt": "2026-12-11T22:46:28.067Z",
-  "target": {}
+  "target": {},
+  "signatureAnalysis": {
+    "version": 1,
+    "present": true,
+    "algorithmFamily": "mns0301-jsvmp-reimplemented-pure-python",
+    "inputBoundaryStatus": "mapped",
+    "canonicalizationStatus": "verified",
+    "determinismMode": "deterministic-with-dynamic-inputs",
+    "randomnessSource": "32-bit seed and 4-byte SSK nonce",
+    "clockSource": "Date.now milliseconds",
+    "stateDependencyStatus": "a1-b1-webSsk-dynamic-inputs-mapped",
+    "carrierCoverageStatus": "header-query-cookie-storage-runtime-mapped",
+    "runtimeSyncStatus": "verified",
+    "requestAcceptanceStatus": "verified",
+    "signFields": [
+      "X-s",
+      "X-t",
+      "X-S-Common",
+      "x-rap-param",
+      "x6",
+      "x7"
+    ],
+    "artifacts": [
+      "run/signature-input-map.md",
+      "run/signature-fixtures.json",
+      "run/pure_xhs_sign.py",
+      "run/algorithm-fixtures.json",
+      "run/tests/pure_xhs_fixture_adapter.py"
+    ]
+  },
+  "bundleLoader": {
+    "version": 1,
+    "present": false,
+    "loaderType": "unknown",
+    "mappingStatus": "not-started",
+    "artifact": "run/chunk-loader-notes.md",
+    "artifacts": [
+      "run/chunk-loader-notes.md",
+      "run/preload-orchestrator.js"
+    ]
+  },
+  "storageAnalysis": {
+    "version": 1,
+    "present": false,
+    "snapshotStatus": "not-started",
+    "artifacts": [
+      "run/storage-snapshot.json",
+      "run/storage-notes.md"
+    ]
+  }
 }

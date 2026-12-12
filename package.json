@@ -1,0 +1,9 @@
+{
+  "name": "xiaohongshu-user-posted-reverse",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test artifacts/tasks/xiaohongshu-user-posted/run/tests/user-posted-bridge.test.mjs && C:\\\\Users\\\\13973\\\\anaconda3\\\\python.exe -m unittest discover -s artifacts/tasks/xiaohongshu-user-posted/run/tests -p \"test_*.py\" -v",
+    "verify": "node artifacts/tasks/xiaohongshu-user-posted/run/verify-once.mjs --validate-only"
+  }
+}
